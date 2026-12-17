@@ -1,0 +1,25 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.pyright]
+include = ["src", "tests"]
+exclude = ["src/fabrica/produccion/blender", "**/__pycache__"]  # corren dentro de Blender (falta bpy)
+extraPaths = ["src"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = ".venv"
+
+[tool.coverage.run]
+source = ["src/fabrica"]
+concurrency = ["thread"]
+# panel: se prueba con AppTest; produccion/blender: corre dentro de Blender (prueba de humo, paso 12)
+omit = ["src/fabrica/panel/app.py", "src/fabrica/produccion/blender/*"]
+
+[tool.ruff.lint.per-file-ignores]
+# Las funciones de ayuda de `poblar` se definen y se usan dentro de la misma vuelta del ciclo (nunca después).
+"src/fabrica/produccion/figurantes.py" = ["B023"]

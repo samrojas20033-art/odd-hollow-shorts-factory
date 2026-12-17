@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+token*.json
+client_secret*.json
+*.db
+*.db-wal
+*.db-shm
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
